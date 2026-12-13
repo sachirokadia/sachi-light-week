@@ -1,0 +1,350 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light Week — Sachi's Planner</title><meta name="description" content="Say everything out loud. Get a clear, light plan for the week.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:Inter,ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif;color:#f4f1ff;background:#17102e;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(900px 520px at 82% -10%,rgba(255,105,205,.55),transparent 60%),radial-gradient(800px 600px at 8% 110%,rgba(94,58,255,.65),transparent 60%),linear-gradient(145deg,#24134f,#140d2c 55%,#1d0f42);z-index:-2}
+body:after{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1px);background-size:90px 90px;opacity:.16;z-index:-1;pointer-events:none}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0}
+.app{display:grid;grid-template-columns:218px 1fr;min-height:100vh;max-width:1440px;margin:auto}
+/* sidebar */
+aside{margin:18px 0 18px 18px;padding:22px 16px;border-radius:28px;background:linear-gradient(180deg,rgba(124,77,255,.55),rgba(64,32,150,.55));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:6px;position:sticky;top:18px;height:calc(100vh - 36px)}
+.logo{display:flex;gap:10px;align-items:center;padding:2px 8px 20px}.logo .mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#ffd6f2,#a78bfa);display:grid;place-items:center;color:#3b1470;font-size:20px}.logo b{font-size:17px;line-height:1.05}.logo small{opacity:.75}
+.nav{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:12px 14px;border-radius:999px;background:transparent;color:#e9e2ff;font-weight:650}.nav:hover{background:rgba(255,255,255,.12)}.nav.on{background:linear-gradient(90deg,#e9d5ff,#c4b5fd);color:#35136e;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.sidefoot{margin-top:auto;background:rgba(20,10,50,.35);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:14px;font-size:13px;line-height:1.45}.sidefoot b{display:block;margin-bottom:4px}
+main{padding:26px 28px 40px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:800}h1{font-size:clamp(30px,4vw,46px);margin:4px 0 4px;letter-spacing:-.03em}.sub{opacity:.82;margin:0}
+.scoreRing{width:76px;height:76px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f9a8d4 calc(var(--p)*1%),rgba(255,255,255,.16) 0);position:relative}.scoreRing:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#2a1858}.scoreRing div{position:relative;text-align:center;line-height:1}.scoreRing b{font-size:22px}.scoreRing small{display:block;font-size:9px;letter-spacing:.12em;opacity:.75;margin-top:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.9fr);gap:18px;margin-top:22px}.card{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.055));border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:20px;backdrop-filter:blur(16px);box-shadow:0 18px 45px rgba(0,0,0,.22)}
+.card h2{margin:0 0 4px;font-size:19px}.muted{opacity:.78;font-size:14px;line-height:1.5}.row{display:flex;align-items:center;gap:10px}.between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.weekstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:16px 0}.day{padding:10px 4px;border-radius:16px;background:rgba(255,255,255,.07);color:#eee;text-align:center}.day small{display:block;opacity:.7;font-size:11px;text-transform:uppercase;letter-spacing:.08em}.day b{font-size:17px}.day.on{background:#f5f0ff;color:#35136e}.day .dot{width:6px;height:6px;border-radius:50%;background:#f9a8d4;margin:5px auto 0;visibility:hidden}.day.has .dot{visibility:visible}
+.pillbtn{border-radius:999px;padding:12px 18px;font-weight:800;background:linear-gradient(90deg,#fbcfe8,#f9a8d4);color:#4a1042;box-shadow:0 10px 26px rgba(249,168,212,.25)}.pillbtn.alt{background:linear-gradient(90deg,#ede9fe,#c4b5fd);color:#35136e}.pillbtn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.18)}
+input,textarea,select{background:rgba(18,8,45,.45);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;outline:none;width:100%}input:focus,textarea:focus{border-color:#f9a8d4}textarea{resize:vertical;min-height:86px;line-height:1.5}
+label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.78;display:block;margin:14px 0 7px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:18px;background:rgba(255,255,255,.07);margin-top:9px;border:1px solid rgba(255,255,255,.07)}.task.done{opacity:.58}.task.done .tt{text-decoration:line-through}.check{width:25px;height:25px;flex:0 0 auto;border-radius:50%;border:2px solid #c4b5fd;background:transparent;color:#35136e;font-weight:900;display:grid;place-items:center}.done .check{background:#f9a8d4;border-color:#f9a8d4}.tt{font-weight:700;line-height:1.35}.meta{font-size:12px;opacity:.75;margin-top:3px}.tag{display:inline-block;padding:3px 8px;border-radius:999px;background:rgba(196,181,253,.22);font-size:11px;font-weight:800;margin-right:5px}.del{margin-left:auto;background:transparent;opacity:.65;font-size:18px}.group{margin-top:18px}.group h3{font-size:12px;letter-spacing:.13em;text-transform:uppercase;opacity:.72;margin:0}
+.orb{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:radial-gradient(circle at 32% 28%,#fff,#f9a8d4 35%,#7c3aed 78%);box-shadow:0 0 34px rgba(249,168,212,.55)}.orb.listening{animation:pulse 1.1s infinite}@keyframes pulse{50%{transform:scale(1.09);box-shadow:0 0 55px rgba(249,168,212,.9)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);font-size:13px}.chip:hover{background:rgba(255,255,255,.17)}
+.donutwrap{display:flex;gap:18px;align-items:center;margin-top:14px}.donut{width:128px;height:128px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;background:conic-gradient(#f9a8d4 0 var(--a),#a78bfa var(--a) var(--b),#67e8f9 var(--b) var(--c),rgba(255,255,255,.14) var(--c));position:relative}.donut:before{content:"";position:absolute;inset:17px;border-radius:50%;background:#24134f}.donut b{position:relative;font-size:26px}.legend{flex:1}.legend div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.09);font-size:14px}.sw{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px}
+.habitgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}.big{font-size:34px;font-weight:900;letter-spacing:-.03em}.stepper{display:flex;gap:8px;align-items:center;margin-top:12px}.stepper button{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);font-size:20px}.glasses{display:flex;gap:5px;margin-top:12px}.glass{height:34px;flex:1;border-radius:7px 7px 11px 11px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}.glass.full{background:linear-gradient(180deg,#a5f3fc,#38bdf8)}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f9a8d4,#a78bfa)}
+.weekgrid{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:12px;margin-top:20px;overflow-x:auto;padding-bottom:8px}.col{min-height:280px}.col.today{outline:2px solid rgba(249,168,212,.65)}.col .task{padding:10px}.col .tt{font-size:14px}
+.coachgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}.coach{text-align:left;color:#fff}.coach.on{outline:2px solid #f9a8d4}.avatar{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,#fbcfe8,#a78bfa);margin-bottom:12px}
+.chat{margin-top:18px}.msg{max-width:82%;padding:13px 16px;border-radius:20px;margin:10px 0;line-height:1.55;background:rgba(255,255,255,.1)}.msg.me{margin-left:auto;background:linear-gradient(90deg,#ede9fe,#fbcfe8);color:#35136e}
+.view{display:none}.view.on{display:block}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#f5f0ff;color:#35136e;font-weight:800;padding:13px 20px;border-radius:999px;transition:.3s;z-index:9;box-shadow:0 16px 40px rgba(0,0,0,.35)}.toast.show{transform:translate(-50%,0)}
+.starsign{font-size:54px}.goal{margin-top:16px}.goal input[type=range]{padding:0;accent-color:#f9a8d4}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:fixed;z-index:5;left:12px;right:12px;bottom:12px;top:auto;height:auto;margin:0;padding:9px;flex-direction:row;overflow-x:auto}.logo,.sidefoot{display:none}.nav{width:auto;white-space:nowrap;padding:10px 13px}.nav span{display:none}main{padding:20px 16px 96px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="app">
+<aside>
+ <div class="logo"><div class="mark">✦</div><div><b>Light<br>Week</b><br><small>Sachi's planner</small></div></div>
+ <button class="nav on" data-view="today">◐ <span>Today</span></button>
+ <button class="nav" data-view="week">▦ <span>My week</span></button>
+ <button class="nav" data-view="habits">♡ <span>Habits</span></button>
+ <button class="nav" data-view="coaches">✦ <span>Coaches</span></button>
+ <button class="nav" data-view="stars">☾ <span>Your stars</span></button>
+ <button class="nav" data-view="me">◎ <span>Me &amp; 2027</span></button>
+ <div class="sidefoot"><b>Your brain is not a to-do list.</b>Say it all out loud — I'll sort it into a light, clear week. Everything saves on this device.</div>
+</aside>
+<main>
+ <!-- TODAY -->
+ <section class="view on" id="view-today">
+  <div class="top"><div><div class="eyebrow" id="dateLine"></div><h1 id="greeting">Good evening, Sachi</h1><p class="sub">Your day, finally light and organised. 🌸</p></div>
+  <div class="scoreRing" id="scoreRing"><div><b id="scoreNum">0</b><small>DAY SCORE</small></div></div></div>
+  <div class="grid">
+   <div class="card">
+    <div class="between"><h2 id="dayTitle">Your day</h2><button class="pillbtn ghost" id="todayBtn">Back to today</button></div>
+    <div class="weekstrip" id="weekStrip"></div>
+    <div id="taskList"></div>
+    <label>Add one thing</label>
+    <div class="row"><input id="quickAdd" placeholder="e.g. Revise DSA at 6 pm"><button class="pillbtn" id="quickAddBtn">Add</button></div>
+   </div>
+   <div>
+    <div class="card">
+     <div class="row"><div class="orb" id="orb"></div><div><h2>Tell me your day</h2><p class="muted" style="margin:0">Say “tomorrow I need to…”, “on Friday…”, “at 6 pm…” — I'll place it in your week.</p></div></div>
+     <label>Brain-dump everything</label>
+     <textarea id="dump" placeholder="e.g. Tomorrow finish the SignSpeak demo, call Aarya at 5 pm, gym in the morning, on Friday apply to two internships and revise DBMS…"></textarea>
+     <div class="row" style="margin-top:12px"><button class="pillbtn" id="micBtn">🎙 Say it out loud</button><button class="pillbtn alt" id="planBtn">Turn into my plan ✦</button></div>
+     <p class="muted" id="micStatus"></p>
+     <div class="chips">
+      <button class="chip" data-chip="Drink 2 glasses of water">drink 2 glasses of water</button>
+      <button class="chip" data-chip="Take my supplements">take my supplements</button>
+      <button class="chip" data-chip="Plan my study session at 7 pm">plan my study session</button>
+      <button class="chip" data-chip="Go for a 20 minute walk in the evening">20-min walk</button>
+     </div>
+    </div>
+    <div class="card" style="margin-top:18px"><h2>Day score</h2><p class="muted">Real numbers from what you tick off — nothing made up.</p>
+     <div class="donutwrap"><div class="donut" id="donut"><b id="donutNum">0%</b></div><div class="legend" id="legend"></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- WEEK -->
+ <section class="view" id="view-week">
+  <div class="eyebrow">My week</div><h1>A week that feels light</h1><p class="sub" id="weekSummary"></p>
+  <div class="weekgrid" id="weekGrid"></div>
+  <div class="card"><h2>2027 goals, in small weekly steps</h2><p class="muted">Drag a slider as you make progress. Edit the goals themselves in “Me &amp; 2027”.</p><div id="goalBars"></div></div>
+ </section>
+
+ <!-- HABITS -->
+ <section class="view" id="view-habits">
+  <div class="eyebrow">Habits</div><h1>Small things, every day</h1><p class="sub">Sleep, water, movement, supplements and your sugar-free streak.</p>
+  <div class="habitgrid">
+   <div class="card"><h2>☾ Sleep</h2><p class="muted">When did you sleep and wake?</p>
+    <label>Bedtime</label><input type="time" id="bedTime"><label>Wake up</label><input type="time" id="wakeTime">
+    <p class="big" id="sleepHours" style="margin:16px 0 0">—</p><p class="muted">Goal: 7–8 hours</p></div>
+   <div class="card"><h2>💧 Food &amp; water</h2><p class="muted">Glasses of water today</p>
+    <p class="big" style="margin:12px 0 0"><span id="waterNum">0</span><span class="muted"> / 8</span></p><div class="glasses" id="glasses"></div>
+    <div class="stepper"><button id="waterMinus">−</button><button id="waterPlus">+</button></div>
+    <label>Food note</label><input id="foodNote" placeholder="e.g. light dinner, more protein"></div>
+   <div class="card"><h2>🏃‍♀️ Move my body</h2><p class="muted">Gym, walk, stretch — it all counts.</p>
+    <p class="big" style="margin:12px 0 0"><span id="moveNum">0</span><span class="muted"> min</span></p><div class="bar"><i id="moveBar"></i></div>
+    <div class="chips"><button class="chip" data-move="10">+10 min</button><button class="chip" data-move="20">+20 min</button><button class="chip" data-move="30">+30 min gym</button><button class="chip" data-move="-10">−10</button></div></div>
+   <div class="card"><h2>✚ Supplements</h2><p class="muted">Tick them off as you take them.</p><div id="suppList"></div>
+    <label>Add supplement</label><div class="row"><input id="suppAdd" placeholder="e.g. Vitamin D"><button class="pillbtn alt" id="suppAddBtn">Add</button></div></div>
+   <div class="card"><h2>🍬 Sugar-free</h2><p class="muted">One day at a time.</p>
+    <p class="big" style="margin:12px 0 0"><span id="sugarStreak">0</span><span class="muted"> day streak</span></p>
+    <button class="pillbtn" id="sugarBtn" style="margin-top:14px">I stayed sugar-free today</button></div>
+   <div class="card"><h2>✦ Today's gentle nudge</h2><p class="muted" id="nudge"></p><button class="pillbtn alt" id="nudgeBtn">Add it to my day</button></div>
+  </div>
+ </section>
+
+ <!-- COACHES -->
+ <section class="view" id="view-coaches">
+  <div class="eyebrow">Your AI assistants</div><h1>Coaches in your corner</h1><p class="sub">They read your actual plan and habits on this device, then suggest the next small step.</p>
+  <div class="coachgrid" id="coachGrid"></div>
+  <div class="card chat"><h2 id="coachTitle"></h2><div id="chatBox"></div>
+   <div class="row" style="margin-top:12px"><input id="coachInput" placeholder="Ask your coach… e.g. my day feels too full"><button class="pillbtn" id="coachSend">Ask</button></div>
+   <div class="chips" id="coachChips"></div></div>
+ </section>
+
+ <!-- STARS -->
+ <section class="view" id="view-stars">
+  <div class="eyebrow">Your stars</div><h1>Just for fun, every day</h1><p class="sub">Tell me when and where you were born.</p>
+  <div class="grid"><div class="card">
+   <label>Date of birth</label><input type="date" id="dob">
+   <label>Time (if you know it)</label><input type="time" id="birthTime">
+   <label>City</label><input id="birthCity" placeholder="e.g. Vadodara">
+   <button class="pillbtn" id="starsBtn" style="margin-top:18px">Show my sign ✦</button>
+  </div><div class="card" id="starsOut"><p class="muted">Your sign and today's little thought will appear here.</p></div></div>
+ </section>
+
+ <!-- ME -->
+ <section class="view" id="view-me">
+  <div class="eyebrow">Me &amp; 2027</div><h1>What you're building toward</h1><p class="sub">Tell your planner your goals — your coaches and weekly steps follow them.</p>
+  <div class="grid"><div class="card">
+   <label>Your name</label><input id="myName">
+   <label>My 2027 goals (one per line)</label><textarea id="myGoals" style="min-height:150px"></textarea>
+   <div class="row" style="margin-top:16px"><button class="pillbtn" id="saveMe">Save</button><button class="pillbtn ghost" id="exportBtn">Export my data</button></div>
+  </div><div class="card"><h2>How this planner works</h2>
+   <p class="muted">🎙 <b>Tell me your day</b> — speak or type a messy brain-dump. Days (“tomorrow”, “Friday”), times (“at 6 pm”) and parts of day (“in the morning”) are understood and sorted into your week.</p>
+   <p class="muted">♡ <b>Habits</b> feed your real day score. ✦ <b>Coaches</b> look at what's actually on your plate before suggesting anything.</p>
+   <p class="muted">Everything is stored only in this browser (localStorage). No account, nothing uploaded.</p>
+   <button class="pillbtn ghost" id="resetBtn">Reset all my data</button></div></div>
+ </section>
+</main></div><div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='light-week-v1';
+const iso=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
+const todayIso=()=>iso(new Date());
+const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const monday=s=>{const d=new Date(s+'T12:00');const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return iso(d)};
+const uid=()=>Math.random().toString(36).slice(2,9);
+let S;
+function seed(){const t=todayIso();return{name:'Sachi',
+ goals:['Land a great remote internship','Ship SignSpeak & StudyGen further','Stay fit — move every day','Sleep on time, wake up fresh'],
+ goalPct:[35,55,40,30],
+ tasks:[
+  {id:uid(),date:t,title:'Morning stretch + a glass of water',part:'Morning',time:'',cat:'Body',done:true},
+  {id:uid(),date:t,title:'Deep-work block: build one thing properly',part:'Morning',time:'10:00',cat:'Build',done:false},
+  {id:uid(),date:t,title:'Apply / follow up on internships',part:'Afternoon',time:'15:00',cat:'Career',done:false},
+  {id:uid(),date:t,title:'Walk + no screens for 20 minutes',part:'Evening',time:'18:30',cat:'Body',done:false},
+  {id:uid(),date:addDays(t,1),title:'Revise one DSA topic + notes',part:'Morning',time:'',cat:'Study',done:false},
+  {id:uid(),date:addDays(t,2),title:'Portfolio polish — one section only',part:'Afternoon',time:'',cat:'Career',done:false}],
+ habits:{},supplements:['Multivitamin','Vitamin D'],stars:{dob:'',time:'',city:''},sugar:{}};}
+try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+let sel=todayIso(), coach='plan';
+const habit=d=>S.habits[d]||(S.habits[d]={water:0,move:0,bed:'',wake:'',food:'',supp:{}});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- brain-dump parser ---------- */
+const DAYS=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+function catOf(t){t=t.toLowerCase();
+ if(/gym|walk|run|yoga|stretch|workout|exercise|water|sleep|eat|food|supplement|vitamin/.test(t))return'Body';
+ if(/intern|apply|resume|linkedin|portfolio|job|interview/.test(t))return'Career';
+ if(/study|revise|exam|dsa|dbms|lecture|assignment|college|notes|read/.test(t))return'Study';
+ if(/code|build|bug|deploy|github|signspeak|studygen|project|app/.test(t))return'Build';
+ if(/call|meet|message|aarya|friend|family|mom|dad/.test(t))return'People';
+ return'Life';}
+function parseDump(text){
+ let parts=text.replace(/\s+/g,' ').split(/(?:\band then\b|\bthen\b|;|\n|\.\s|(?:,|\band)\s+(?=(?:tomorrow|today|on (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|in the|at \d|call|go|finish|apply|study|revise|gym|walk|drink|take|meet|build|write|read|buy|pay|book|plan|do|make|send|check)))/i)
+   .map(x=>x.trim().replace(/^(and|also|please)\s+/i,'')).filter(x=>x.length>2);
+ if(!parts.length&&text.trim())parts=[text.trim()];
+ const out=[]; let carry=todayIso();
+ for(let raw of parts){
+  let t=raw, date=carry, time='', part='';
+  const low=t.toLowerCase();
+  if(/\btomorrow\b/.test(low)){date=carry=addDays(todayIso(),1);t=t.replace(/tomorrow/i,'')}
+  else if(/\btoday\b/.test(low)){date=carry=todayIso();t=t.replace(/today/i,'')}
+  else for(let i=0;i<7;i++){if(new RegExp('\\b(on\\s+)?'+DAYS[i]+'\\b').test(low)){const cur=new Date().getDay();let diff=(i-cur+7)%7;date=carry=addDays(todayIso(),diff);t=t.replace(new RegExp('(on\\s+)?'+DAYS[i],'i'),'');break}}
+  const tm=low.match(/\b(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/)||low.match(/\bat\s+(\d{1,2}):(\d{2})\b/);
+  if(tm){let h=+tm[1];const m=tm[2]||'00';if(tm[3]==='pm'&&h<12)h+=12;if(tm[3]==='am'&&h===12)h=0;time=String(h).padStart(2,'0')+':'+m;t=t.replace(tm[0],'')}
+  if(/morning/.test(low)){part='Morning';t=t.replace(/in the morning|morning/i,'')}
+  else if(/afternoon/.test(low)){part='Afternoon';t=t.replace(/in the afternoon|afternoon/i,'')}
+  else if(/evening|night/.test(low)){part='Evening';t=t.replace(/in the evening|evening|at night|night/i,'')}
+  if(!part)part=time?(+time.slice(0,2)<12?'Morning':+time.slice(0,2)<17?'Afternoon':'Evening'):'Morning';
+  t=t.replace(/\s+/g,' ').replace(/^[\s,.-]+|[\s,.-]+$/g,'').replace(/^i (need|have|want) to\s+/i,'').replace(/^remind me to\s+/i,'');
+  if(t.length<3)continue;
+  t=t[0].toUpperCase()+t.slice(1);
+  out.push({id:uid(),date,title:t,part,time,cat:catOf(t),done:false});
+ }
+ return out;}
+function addTasks(list){S.tasks.push(...list);save();renderAll();
+ if(list.length){const days=[...new Set(list.map(x=>x.date))].length;toast(`✦ ${list.length} thing${list.length>1?'s':''} sorted into ${days>1?days+' days':'your day'}`)}}
+
+/* ---------- scoring ---------- */
+function sleepHrs(h){if(!h.bed||!h.wake)return 0;let[a,b]=h.bed.split(':').map(Number),[c,d]=h.wake.split(':').map(Number);let mins=(c*60+d)-(a*60+b);if(mins<=0)mins+=1440;return mins/60}
+function scores(date){const ts=S.tasks.filter(t=>t.date===date),h=habit(date);
+ const plan=ts.length?Math.round(ts.filter(t=>t.done).length/ts.length*100):0;
+ const water=Math.min(100,Math.round(h.water/8*100));
+ const move=Math.min(100,Math.round(h.move/30*100));
+ const supp=S.supplements.length?Math.round(S.supplements.filter(s=>h.supp[s]).length/S.supplements.length*100):100;
+ const habits=Math.round((move+supp)/2);
+ const sleep=Math.min(100,Math.round(sleepHrs(h)/8*100));
+ return{plan,habits,water,sleep,total:Math.round(plan*.4+habits*.25+water*.15+sleep*.2)}}
+
+/* ---------- render ---------- */
+function taskHTML(t){return`<div class="task ${t.done?'done':''}"><button class="check" data-check="${t.id}">${t.done?'✓':''}</button>
+ <div><div class="tt">${esc(t.title)}</div><div class="meta"><span class="tag">${t.cat}</span>${t.time?t.time+' · ':''}${t.part}</div></div>
+ <button class="del" data-del="${t.id}" title="Remove">×</button></div>`}
+function renderToday(){
+ const now=new Date(),h=now.getHours();
+ $('#greeting').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+S.name;
+ $('#dateLine').textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const sc=scores(sel);$('#scoreNum').textContent=sc.total;$('#scoreRing').style.setProperty('--p',sc.total);
+ const mon=monday(todayIso());
+ $('#weekStrip').innerHTML=[...Array(7)].map((_,i)=>{const d=addDays(mon,i),dt=new Date(d+'T12:00');
+  return`<button class="day ${d===sel?'on':''} ${S.tasks.some(t=>t.date===d)?'has':''}" data-day="${d}"><small>${dt.toLocaleDateString('en',{weekday:'short'})}</small><b>${dt.getDate()}</b><div class="dot"></div></button>`}).join('');
+ const dt=new Date(sel+'T12:00');
+ $('#dayTitle').textContent=sel===todayIso()?'Your day':dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'});
+ const ts=S.tasks.filter(t=>t.date===sel);
+ $('#taskList').innerHTML=ts.length?['Morning','Afternoon','Evening'].map(p=>{const g=ts.filter(t=>t.part===p);
+   return g.length?`<div class="group"><h3>${p}</h3>${g.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).map(taskHTML).join('')}</div>`:''}).join('')
+  :`<p class="muted" style="margin-top:16px">Nothing here yet — a beautifully empty day. Brain-dump on the right and I'll fill it gently.</p>`;
+ const a=sc.plan*.4,b=a+sc.habits*.25,c=b+sc.water*.15;
+ const dn=$('#donut');dn.style.setProperty('--a',a+'%');dn.style.setProperty('--b',b+'%');dn.style.setProperty('--c',c+'%');
+ $('#donutNum').textContent=sc.total+'%';
+ $('#legend').innerHTML=[['#f9a8d4','Day plan',sc.plan],['#a78bfa','Habits',sc.habits],['#67e8f9','Water',sc.water],['rgba(255,255,255,.5)','Sleep',sc.sleep]]
+  .map(x=>`<div><span><span class="sw" style="background:${x[0]}"></span>${x[1]}</span><b>${x[2]}%</b></div>`).join('');
+ bindTasks();}
+function bindTasks(){$$('[data-check]').forEach(b=>b.onclick=()=>{const t=S.tasks.find(x=>x.id===b.dataset.check);t.done=!t.done;save();renderAll()});
+ $$('[data-del]').forEach(b=>b.onclick=()=>{S.tasks=S.tasks.filter(x=>x.id!==b.dataset.del);save();renderAll()});
+ $$('[data-day]').forEach(b=>b.onclick=()=>{sel=b.dataset.day;renderToday()});}
+function renderWeek(){const mon=monday(todayIso());
+ const wk=S.tasks.filter(t=>t.date>=mon&&t.date<=addDays(mon,6));
+ $('#weekSummary').textContent=`${wk.filter(t=>t.done).length} of ${wk.length} things done this week · ${wk.filter(t=>!t.done).length} still gently waiting.`;
+ $('#weekGrid').innerHTML=[...Array(7)].map((_,i)=>{const d=addDays(mon,i),dt=new Date(d+'T12:00'),ts=S.tasks.filter(t=>t.date===d);
+  return`<div class="card col ${d===todayIso()?'today':''}"><div class="between"><b>${dt.toLocaleDateString('en',{weekday:'short'})}</b><span class="muted">${dt.getDate()}</span></div>
+  ${ts.length?ts.map(taskHTML).join(''):'<p class="muted">Light day ✦</p>'}</div>`}).join('');
+ $('#goalBars').innerHTML=S.goals.map((g,i)=>`<div class="goal"><div class="between"><b>${esc(g)}</b><span class="muted">${S.goalPct[i]||0}%</span></div>
+  <div class="bar"><i style="width:${S.goalPct[i]||0}%"></i></div>
+  <input type="range" min="0" max="100" value="${S.goalPct[i]||0}" data-goal="${i}"></div>`).join('');
+ $$('[data-goal]').forEach(r=>r.oninput=()=>{S.goalPct[+r.dataset.goal]=+r.value;save();renderWeek()});bindTasks();}
+function sugarStreak(){let n=0,d=todayIso();if(!S.sugar[d])d=addDays(d,-1);while(S.sugar[d]){n++;d=addDays(d,-1)}return n}
+function renderHabits(){const h=habit(todayIso());
+ $('#bedTime').value=h.bed;$('#wakeTime').value=h.wake;$('#foodNote').value=h.food||'';
+ const sh=sleepHrs(h);$('#sleepHours').textContent=sh?sh.toFixed(1).replace('.0','')+' hrs':'—';
+ $('#waterNum').textContent=h.water;$('#glasses').innerHTML=[...Array(8)].map((_,i)=>`<div class="glass ${i<h.water?'full':''}"></div>`).join('');
+ $('#moveNum').textContent=h.move;$('#moveBar').style.width=Math.min(100,h.move/30*100)+'%';
+ $('#suppList').innerHTML=S.supplements.map(s=>`<div class="task ${h.supp[s]?'done':''}"><button class="check" data-supp="${esc(s)}">${h.supp[s]?'✓':''}</button><div class="tt">${esc(s)}</div></div>`).join('')||'<p class="muted">None yet.</p>';
+ $$('[data-supp]').forEach(b=>b.onclick=()=>{h.supp[b.dataset.supp]=!h.supp[b.dataset.supp];save();renderAll()});
+ $('#sugarStreak').textContent=sugarStreak();
+ $('#sugarBtn').textContent=S.sugar[todayIso()]?'✓ Sugar-free today — tap to undo':'I stayed sugar-free today';
+ const sc=scores(todayIso());
+ $('#nudge').textContent=sc.water<50?'A glass of water now, and one with lunch — that alone lifts your day score.':
+  sc.plan<50?'Pick the smallest open task and do just that one. Momentum loves small doors.':
+  sc.habits<60?'Ten minutes of movement counts. A short walk after your next task?':
+  'You are doing beautifully today. Protect your wind-down tonight and sleep on time.';
+ $('#nudgeBtn').onclick=()=>addTasks(parseDump($('#nudge').textContent.split('.')[0]));}
+const COACHES={
+ plan:{icon:'◐',name:'Plan Coach',desc:'Untangles a crowded day into 3 clear priorities.',chips:['My day feels too full','What should I do first?','Plan tomorrow gently']},
+ body:{icon:'♡',name:'Body Coach',desc:'Sleep, water, movement — kind, never guilty.',chips:['I slept badly','Remind me to move','How is my body doing today?']},
+ career:{icon:'✦',name:'Career Coach',desc:'Internships, projects and portfolio, one step at a time.',chips:['What career step today?','I feel behind','Turn my goals into this week']},
+ calm:{icon:'☾',name:'Calm Coach',desc:'Slows the noise down when your brain is the to-do list.',chips:['My brain is too crowded','Give me a 2-minute reset','Help me wind down']}};
+function coachReply(q){const sc=scores(todayIso()),open=S.tasks.filter(t=>t.date===todayIso()&&!t.done),h=habit(todayIso()),low=q.toLowerCase();
+ if(coach==='plan'){if(/full|too much|crowd|overwhelm/.test(low))return`You have ${open.length} open things today. Keep only these 3: ${open.slice(0,3).map(t=>'“'+t.title+'”').join(', ')||'nothing — today is already light'}. Everything else can move to tomorrow without guilt — want me to move the rest? Tap “Plan tomorrow gently”.`;
+  if(/tomorrow/.test(low)){const rest=open.slice(3);rest.forEach(t=>t.date=addDays(todayIso(),1));save();renderAll();return rest.length?`Done — I moved ${rest.length} thing${rest.length>1?'s':''} to tomorrow. Today is just your top 3 now. Light, right? 🌸`:'Nothing needed moving — today already fits. Tomorrow stays open and light.'}
+  return open.length?`Start with “${open[0].title}” (${open[0].part.toLowerCase()}${open[0].time?', '+open[0].time:''}). One thing, fully, then the next. Your day score is ${sc.total}% and climbing.`:'Your day is clear. Brain-dump anything on your mind and I will sort it.'}
+ if(coach==='body'){if(/slept|sleep|tired/.test(low))return`You logged ${sleepHrs(h).toFixed(1)} hrs of sleep. Today: daylight + a short walk, water before coffee, and an earlier wind-down tonight. No heroic workouts needed.`;
+  if(/move|walk|gym/.test(low)){addTasks(parseDump('Go for a 15 minute walk in the evening'));return'Added a 15-minute evening walk to today. Small, doable, counts fully. 🏃‍♀️'}
+  return`Today so far: ${h.water}/8 glasses of water, ${h.move} minutes of movement, ${sleepHrs(h).toFixed(1)} hrs sleep. ${h.water<4?'Next glass of water is your easiest win.':h.move<20?'A 10-minute walk would round today off nicely.':'Honestly? Body is well looked after today. ♡'}`}
+ if(coach==='career'){if(/behind/.test(low))return`You are not behind — you have ${S.goals.length} clear 2027 goals and real projects shipped. Comparison is noise; today's one step is signal.`;
+  if(/goal|week/.test(low))return`Your 2027 goals: ${S.goals.map((g,i)=>g+' ('+(S.goalPct[i]||0)+'%)').join(' · ')}. This week, give the lowest one just two 45-minute blocks.`;
+  return`One career step today: 45 focused minutes on “${S.goals[0]||'your top goal'}”, then stop and tick it off. Shall I add it? Say “add it”.`}
+ if(/add it/.test(low)){addTasks(parseDump('45 minute focused career block in the afternoon'));return'Added to this afternoon. Future-you says thanks. ✦'}
+ if(/reset|breathe/.test(low))return'2-minute reset: feet flat, shoulders down. Breathe in for 4, hold 4, out for 6 — five rounds. Then write the one thing looping in your head into the brain-dump box. Out of your head, into the plan.';
+ if(/wind|night|sleep/.test(low))return'Tonight: dim lights an hour before bed, phone on charge away from the pillow, tomorrow’s top 3 written down. Your brain can clock out.';
+ return`Your brain has been carrying the whole list — that's exactly why it feels crowded. Dump it all into “Tell me your day”, and let the planner hold it instead. Right now today has ${open.length} open things and a ${sc.total}% day score. That's manageable, ${S.name}. 🌸`;}
+function renderCoaches(){$('#coachGrid').innerHTML=Object.entries(COACHES).map(([k,c])=>
+ `<button class="card coach ${k===coach?'on':''}" data-coach="${k}"><div class="avatar">${c.icon}</div><h2>${c.name}</h2><p class="muted">${c.desc}</p></button>`).join('');
+ $$('[data-coach]').forEach(b=>b.onclick=()=>{coach=b.dataset.coach;renderCoaches();say(coachReply('hello'),false)});
+ $('#coachTitle').textContent=COACHES[coach].name;
+ $('#coachChips').innerHTML=COACHES[coach].chips.map(c=>`<button class="chip" data-cchip="${esc(c)}">${esc(c)}</button>`).join('');
+ $$('[data-cchip]').forEach(b=>b.onclick=()=>askCoach(b.dataset.cchip));}
+function say(text,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=text;$('#chatBox').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function askCoach(q){if(!q.trim())return;say(q,true);setTimeout(()=>say(coachReply(q),false),350)}
+/* stars */
+const SIGNS=[[1,19,'Capricorn','♑'],[2,18,'Aquarius','♒'],[3,20,'Pisces','♓'],[4,19,'Aries','♈'],[5,20,'Taurus','♉'],[6,20,'Gemini','♊'],[7,22,'Cancer','♋'],[8,22,'Leo','♌'],[9,22,'Virgo','♍'],[10,22,'Libra','♎'],[11,21,'Scorpio','♏'],[12,21,'Sagittarius','♐'],[12,31,'Capricorn','♑']];
+const THOUGHTS=['One glass, one page, one walk. It adds up.','You have more energy in the afternoon. Use it for your workout.','Say the messy version out loud first — clarity follows.','A small finished thing beats a perfect planned thing.','Protect one quiet hour today; it will pay you back.','Your lucky moment: golden hour. Step outside for it.','Tidy one tiny corner and watch your head follow.','Send the message you have been drafting in your head.'];
+function renderStars(){const{ dob,time,city}=S.stars;$('#dob').value=dob;$('#birthTime').value=time;$('#birthCity').value=city;
+ if(!dob)return;const d=new Date(dob+'T12:00'),m=d.getMonth()+1,day=d.getDate();
+ const s=SIGNS.find(x=>m<x[0]||(m===x[0]&&day<=x[1]));
+ const seedN=[...todayIso()+s[2]].reduce((a,c)=>a+c.charCodeAt(0),0);
+ $('#starsOut').innerHTML=`<div class="starsign">${s[3]}</div><div class="eyebrow">${s[2]}</div>
+ <h2 style="margin-top:8px">${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</h2>
+ <p class="muted">${THOUGHTS[seedN%THOUGHTS.length]}</p>
+ <p class="muted"><b>Thought for ${s[2]}:</b> ${THOUGHTS[(seedN+3)%THOUGHTS.length]}</p>
+ ${city?`<p class="muted">Born in ${esc(city)}${time?' at '+time:''} — noted, just for you.</p>`:''}
+ <p class="muted" style="font-size:12px">For fun. Not advice on health, money or love.</p>`}
+function renderMe(){$('#myName').value=S.name;$('#myGoals').value=S.goals.join('\n')}
+function renderAll(){renderToday();renderWeek();renderHabits();save()}
+
+/* ---------- events ---------- */
+$$('.nav').forEach(b=>b.onclick=()=>{$$('.nav').forEach(x=>x.classList.toggle('on',x===b));
+ $$('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+b.dataset.view));
+ if(b.dataset.view==='coaches'&&!$('#chatBox').children.length)say(coachReply('hello'),false);window.scrollTo({top:0,behavior:'smooth'})});
+$('#todayBtn').onclick=()=>{sel=todayIso();renderToday()};
+$('#planBtn').onclick=()=>{const v=$('#dump').value.trim();if(!v)return toast('Brain-dump something first 🌸');
+ const list=parseDump(v);addTasks(list);$('#dump').value='';if(list[0])sel=list[0].date;renderAll()};
+$('#quickAddBtn').onclick=()=>{const v=$('#quickAdd').value.trim();if(!v)return;const l=parseDump(v);l.forEach(t=>t.date=sel);addTasks(l);$('#quickAdd').value=''};
+$('#quickAdd').onkeydown=e=>{if(e.key==='Enter')$('#quickAddBtn').click()};
+$$('[data-chip]').forEach(b=>b.onclick=()=>addTasks(parseDump(b.dataset.chip)));
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('#micBtn').onclick=()=>{if(!SR){$('#micStatus').textContent='Voice typing is not supported in this browser — type it instead, same magic.';return}
+ const r=new SR();r.lang='en-IN';r.interimResults=true;$('#orb').classList.add('listening');$('#micStatus').textContent='Listening… say everything on your mind.';
+ r.onresult=e=>{$('#dump').value=[...e.results].map(x=>x[0].transcript).join(' ')};
+ r.onend=()=>{$('#orb').classList.remove('listening');$('#micStatus').textContent=$('#dump').value?'Heard you. Tap “Turn into my plan” ✦':''};
+ r.onerror=()=>{$('#orb').classList.remove('listening');$('#micStatus').textContent='Mic did not work — check permission, or type it.'};r.start()};
+const H=()=>habit(todayIso());
+$('#waterPlus').onclick=()=>{H().water=Math.min(12,H().water+1);renderAll()};
+$('#waterMinus').onclick=()=>{H().water=Math.max(0,H().water-1);renderAll()};
+$$('[data-move]').forEach(b=>b.onclick=()=>{H().move=Math.max(0,H().move+ +b.dataset.move);renderAll()});
+$('#bedTime').onchange=e=>{H().bed=e.target.value;renderAll()};
+$('#wakeTime').onchange=e=>{H().wake=e.target.value;renderAll()};
+$('#foodNote').onchange=e=>{H().food=e.target.value;save();toast('Saved ♡')};
+$('#suppAddBtn').onclick=()=>{const v=$('#suppAdd').value.trim();if(!v)return;S.supplements.push(v);$('#suppAdd').value='';renderAll()};
+$('#sugarBtn').onclick=()=>{S.sugar[todayIso()]=!S.sugar[todayIso()];renderAll();if(S.sugar[todayIso()])toast('🍬 Sugar-free streak: '+sugarStreak()+' day(s)')};
+$('#coachSend').onclick=()=>{askCoach($('#coachInput').value);$('#coachInput').value=''};
+$('#coachInput').onkeydown=e=>{if(e.key==='Enter')$('#coachSend').click()};
+$('#starsBtn').onclick=()=>{S.stars={dob:$('#dob').value,time:$('#birthTime').value,city:$('#birthCity').value.trim()};save();renderStars();
+ if(!S.stars.dob)toast('Add your date of birth first ☾')};
+$('#saveMe').onclick=()=>{S.name=$('#myName').value.trim()||'Sachi';
+ const g=$('#myGoals').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ S.goalPct=g.map((_,i)=>S.goalPct[i]||0);S.goals=g;save();renderAll();toast('Saved — your coaches follow these now ✦')};
+$('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='light-week-data.json';a.click()};
+$('#resetBtn').onclick=()=>{if(confirm('Reset all planner data on this device?')){S=seed();sel=todayIso();save();renderAll();renderMe();renderStars();toast('Fresh start 🌸')}};
+renderAll();renderCoaches();renderStars();renderMe();
+</script></body></html>
